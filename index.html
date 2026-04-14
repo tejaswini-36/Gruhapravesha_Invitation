@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>🏠 House Warming Invitation</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,700;1,600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --sky:       #87CEEB;
+  --skydeep:   #4A9FD4;
+  --skydark:   #1A5F8A;
+  --skylight:  #C9E8F5;
+  --white:     #FFFFFF;
+  --gold:      #D4AF6A;
+  --goldlight: #F5E6C0;
+  --heart:     #E8607A;
+  --navy:      #0A2A4A;
+  --teal:      #2ABFBF;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Lato',sans-serif;background:var(--navy);overflow:hidden;width:100vw;height:100vh;}
+
+/* SCREENS */
+.screen{
+  position:fixed;inset:0;width:100%;height:100%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;
+  transition:opacity 0.8s cubic-bezier(.4,0,.2,1),transform 0.8s cubic-bezier(.4,0,.2,1);
+  transform:translateX(80px) scale(0.97);z-index:1;
+}
+.screen.active{opacity:1;pointer-events:all;transform:translateX(0) scale(1);}
+.screen.exit{opacity:0;transform:translateX(-80px) scale(0.97);}
+
+/* BACKGROUNDS */
+.screen-bg{position:absolute;inset:0;background-size:cover;background-position:center;z-index:0;}
+#s1 .screen-bg{background:linear-gradient(160deg,rgba(10,42,74,0.82),rgba(26,95,138,0.70),rgba(10,42,74,0.88)),url('https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=1600') center/cover no-repeat;}
+#s2 .screen-bg{background:linear-gradient(160deg,rgba(10,42,74,0.78),rgba(42,111,163,0.72)),url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600') center/cover no-repeat;}
+#s3 .screen-bg{background:linear-gradient(160deg,rgba(10,42,74,0.80),rgba(26,95,138,0.75)),url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600') center/cover no-repeat;}
+#s4 .screen-bg{background:linear-gradient(160deg,rgba(10,42,74,0.82),rgba(20,80,120,0.78)),url('https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=1600') center/cover no-repeat;}
+#s5 .screen-bg{background:linear-gradient(160deg,rgba(10,42,74,0.80),rgba(42,191,191,0.35)),url('https://images.unsplash.com/photo-1516912481808-3406841bd33c?w=1600') center/cover no-repeat;}
+
+.screen-content{
+  position:relative;z-index:2;text-align:center;
+  padding:72px 20px 62px;width:100%;max-width:680px;
+  max-height:100vh;overflow-y:auto;scrollbar-width:none;
+}
+.screen-content::-webkit-scrollbar{display:none;}
+
+/* PARTICLES */
+.particles{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+.particle{position:absolute;animation:floatP linear infinite;opacity:0;}
+@keyframes floatP{0%{transform:translateY(110vh) rotate(0deg);opacity:0;}8%{opacity:1;}92%{opacity:1;}100%{transform:translateY(-10vh) rotate(360deg);opacity:0;}}
+
+/* DECORATIONS */
+.diya-row{display:flex;justify-content:center;gap:12px;margin:8px 0;font-size:1.5rem;}
+.divider{display:flex;align-items:center;gap:10px;margin:12px auto;max-width:320px;}
+.divider-line{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+.divider-icon{color:var(--gold);font-size:1rem;}
+
+.house-big{font-size:clamp(3.5rem,10vw,7rem);display:block;animation:houseFloat 3s ease-in-out infinite;filter:drop-shadow(0 0 30px rgba(135,206,235,0.9));}
+@keyframes houseFloat{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(-14px) scale(1.06);}}
+
+.lamp{font-size:2rem;animation:lampGlow 2s ease-in-out infinite alternate;display:inline-block;}
+@keyframes lampGlow{from{filter:drop-shadow(0 0 8px rgba(255,200,50,0.5));}to{filter:drop-shadow(0 0 24px rgba(255,200,50,1));}}
+
+.rangoli{font-size:2rem;animation:spin 20s linear infinite;display:inline-block;}
+@keyframes spin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+
+/* TYPOGRAPHY */
+h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,6vw,4.2rem);font-weight:700;color:#fff;text-shadow:0 2px 20px rgba(135,206,235,0.5);line-height:1.2;margin:8px 0;}
+h1 span{background:linear-gradient(135deg,var(--skylight),var(--sky),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmer 4s linear infinite;background-size:200%;}
+@keyframes shimmer{0%{background-position:0%;}100%{background-position:200%;}}
+h2{font-family:'Playfair Display',serif;font-size:clamp(1.3rem,3.5vw,2.3rem);color:var(--sky);margin:8px 0;text-shadow:0 0 20px rgba(135,206,235,0.4);}
+h3{font-family:'Cormorant Garamond',serif;font-size:clamp(1rem,2.5vw,1.6rem);color:var(--goldlight);margin:6px 0;font-style:italic;}
+p{color:rgba(255,255,255,0.85);font-size:clamp(0.85rem,2vw,1.05rem);line-height:1.75;margin:5px 0;}
+
+/* CARD */
+.card{background:rgba(135,206,235,0.08);backdrop-filter:blur(18px);border:1px solid rgba(135,206,235,0.22);border-radius:24px;padding:22px 28px;margin:12px auto;box-shadow:0 8px 40px rgba(0,0,0,0.3),inset 0 1px 0 rgba(255,255,255,0.08);}
+
+/* INFO GRID */
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0;}
+.info-box{background:rgba(135,206,235,0.1);border:1px solid rgba(135,206,235,0.18);border-radius:16px;padding:16px 10px;text-align:center;transition:transform 0.3s;}
+.info-box:hover{transform:translateY(-4px);}
+.info-box .icon{font-size:1.8rem;display:block;margin-bottom:5px;}
+.info-box .label{color:var(--gold);font-weight:700;font-size:0.75rem;text-transform:uppercase;letter-spacing:1.5px;}
+.info-box .value{color:#fff;font-size:0.92rem;margin-top:4px;font-weight:600;line-height:1.4;}
+
+/* BUTTONS */
+.btn{display:inline-block;padding:13px 32px;border-radius:50px;font-family:'Lato',sans-serif;font-size:0.9rem;font-weight:700;cursor:pointer;border:none;margin:6px;letter-spacing:0.8px;transition:transform 0.2s,box-shadow 0.2s;text-transform:uppercase;}
+.btn:hover{transform:scale(1.05);}
+.btn:active{transform:scale(0.97);}
+.btn-sky{background:linear-gradient(135deg,var(--skydeep),var(--teal));color:#fff;box-shadow:0 6px 22px rgba(74,159,212,0.5);}
+.btn-gold{background:linear-gradient(135deg,var(--gold),#B8860B);color:var(--navy);box-shadow:0 6px 22px rgba(212,175,106,0.45);}
+.btn-outline{background:transparent;color:#fff;border:1.5px solid rgba(135,206,235,0.45);box-shadow:0 4px 14px rgba(0,0,0,0.2);}
+.btn-outline:hover{background:rgba(135,206,235,0.1);}
+.btn-heart{background:linear-gradient(135deg,#E8607A,#C0364E);color:#fff;box-shadow:0 6px 22px rgba(232,96,122,0.45);}
+
+/* NAV */
+.top-nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:center;gap:4px;padding:10px 8px 0;background:linear-gradient(to bottom,rgba(10,42,74,0.88),transparent);}
+.tab{padding:7px 12px;border-radius:20px;background:rgba(135,206,235,0.1);color:rgba(255,255,255,0.6);font-size:0.7rem;font-weight:700;cursor:pointer;border:1px solid rgba(135,206,235,0.15);transition:all 0.3s;font-family:'Lato',sans-serif;letter-spacing:0.5px;text-transform:uppercase;}
+.tab:hover{background:rgba(135,206,235,0.2);color:#fff;}
+.tab.active{background:linear-gradient(135deg,var(--skydeep),var(--teal));color:#fff;border-color:transparent;box-shadow:0 3px 14px rgba(74,159,212,0.5);}
+
+.nav-dots{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:100;}
+.dot{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,0.28);cursor:pointer;border:none;transition:all 0.3s;}
+.dot.active{background:var(--sky);transform:scale(1.5);box-shadow:0 0 8px rgba(135,206,235,0.7);}
+
+.progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--skydeep),var(--sky),var(--teal),var(--gold));z-index:200;transition:width 0.6s ease;}
+
+.music-btn{position:fixed;top:56px;right:16px;z-index:200;background:rgba(135,206,235,0.14);border:1px solid rgba(135,206,235,0.28);backdrop-filter:blur(8px);border-radius:50%;width:44px;height:44px;font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.3s;color:white;}
+.music-btn:hover{background:rgba(135,206,235,0.26);transform:scale(1.1);}
+.music-btn.playing{animation:mPulse 2s ease infinite;}
+@keyframes mPulse{0%,100%{box-shadow:0 0 0 0 rgba(135,206,235,0.5);}50%{box-shadow:0 0 0 12px rgba(135,206,235,0);}}
+
+.hearts{font-size:1.5rem;letter-spacing:6px;margin:8px 0;animation:hbeat 1.6s ease infinite;}
+@keyframes hbeat{0%,100%{transform:scale(1);}50%{transform:scale(1.08);}}
+.stars-row{color:var(--gold);font-size:1rem;letter-spacing:5px;margin:4px 0;}
+
+.map-box{background:rgba(135,206,235,0.07);border:1.5px dashed rgba(135,206,235,0.32);border-radius:18px;padding:20px 16px;margin:12px 0;}
+.pin{font-size:2.6rem;display:block;margin-bottom:6px;animation:pinB 1.2s ease infinite alternate;}
+@keyframes pinB{from{transform:translateY(0);}to{transform:translateY(-10px);}}
+
+.rsvp-input{width:100%;padding:11px 16px;background:rgba(135,206,235,0.1);border:1px solid rgba(135,206,235,0.28);border-radius:12px;color:#fff;font-family:'Lato',sans-serif;font-size:0.95rem;margin:6px 0;outline:none;transition:border 0.2s;}
+.rsvp-input::placeholder{color:rgba(255,255,255,0.38);}
+.rsvp-input:focus{border-color:var(--sky);}
+
+.confetti-piece{position:fixed;pointer-events:none;z-index:999;animation:cFall 2.8s ease-out forwards;}
+@keyframes cFall{0%{opacity:1;}100%{transform:translateY(105vh) rotate(800deg);opacity:0;}}
+
+@keyframes photoPulse{from{box-shadow:0 0 20px rgba(135,206,235,0.5),0 0 40px rgba(212,175,106,0.3);}to{box-shadow:0 0 40px rgba(135,206,235,0.9),0 0 80px rgba(212,175,106,0.6);}}
+
+@media(max-width:480px){.info-grid{grid-template-columns:1fr;}.card{padding:16px 14px;}.top-nav{gap:2px;}.tab{padding:6px 8px;font-size:0.62rem;}.btn{padding:10px 20px;font-size:0.82rem;}}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+
+<button class="music-btn" id="musicBtn" onclick="toggleMusic()" title="Divine Music">🎵</button>
+<div class="particles" id="particles"></div>
+
+<!-- ════════ SCREEN 1 — HOME ════════ -->
+<section class="screen active" id="s1">
+  <div class="screen-bg"></div>
+  <div class="screen-content">
+    <div class="diya-row">🪔 <span class="lamp">🪔</span> 🌸 <span class="lamp">🪔</span> 🪔</div>
+    <span class="house-big">🏠</span>
+    <h1><span>ಬಾಲಾಜಿ ನಿಲಯ</span></h1>
+    <h2><span>ಶ್ರೀ ಕರಿಯಮ್ಮ ದೇವಿ ಕೃಪೆ</span></h2>
+    <h3>House Warming Ceremony</h3>
+    <div class="divider"><div class="divider-line"></div><span class="divider-icon">❤️</span><div class="divider-line"></div></div>
+    <div class="card">
+      <h4>With the blessings of the Almighty,<br/>we joyfully invite you to the<br/>sacred warming of our new home 🏠</h>
+    </div>
+    <div class="hearts">❤️ 💙 ❤️ 💙 ❤️ 💙 ❤️</div>
+    <div class="stars-row">✦ ★ ✦ ★ ✦ ★ ✦</div>
+    <div style="margin-top:18px;">
+      <button class="btn btn-sky" onclick="goTo(1)">Open Invitation ✨</button>
+    </div>
+    <p style="color:rgba(255,255,255,0.3);font-size:0.7rem;margin-top:12px;">Tap · Swipe · Arrow Keys to Navigate</p>
+  </div>
+</section>
+
+<!-- ════════ SCREEN 2 — CEREMONY ════════ -->
+<section class="screen" id="s2">
+  <div class="screen-bg"></div>
+  <div class="screen-content">
+    <div class="diya-row">🪔 🌸 🪔 🌸 🪔</div>
+    <h2>✨ You Are Cordially Invited ✨</h2>
+    <div class="divider"><div class="divider-line"></div><span class="rangoli">🌀</span><div class="divider-line"></div></div>
+    <div class="card">
+      <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1rem,2.5vw,1.3rem);color:var(--goldlight);margin-bottom:14px;">
+        "A home is built with love &amp; dreams —<br/>please bless ours as we step inside."
+      </p>
+      <div class="divider" style="max-width:200px;"><div class="divider-line"></div><span class="divider-icon">🌸</span><div class="divider-line"></div></div>
+      <p>🪔 &nbsp; Traditional Puja &amp; Housewarming Rituals</p>
+      <p>🌸 &nbsp; Rangoli, Flowers &amp; Sacred Decorations</p>
+      <p>🍛 &nbsp; Delicious Home-Cooked Feast</p>
+      <p>💙 &nbsp; Blessings, Laughter &amp; Togetherness</p>
+      <p>🎁 &nbsp; Your Presence is Our Greatest Gift</p>
+    </div>
+    <div style="font-size:1.7rem;letter-spacing:8px;margin:10px 0;">🏠 💙 🌸 ⭐ ❤️ 🪔 ✨</div>
+    <button class="btn btn-gold" onclick="goTo(2)">See Date &amp; Time 📅</button>
+    <button class="btn btn-outline" onclick="goTo(0)">← Back</button>
+  </div>
+</section>
+
+<!-- ════════ SCREEN 3 — DATE ════════ -->
+<section class="screen" id="s3">
+  <div class="screen-bg"></div>
+  <div class="screen-content">
+    <div class="diya-row">⭐ 🌟 ⭐ 🌟 ⭐</div>
+    <h2>📅 Auspicious Date &amp; Time</h2>
+    <div class="divider"><div class="divider-line"></div><span class="divider-icon">🌸</span><div class="divider-line"></div></div>
+    <div class="card">
+      <div class="info-grid">
+        <div class="info-box"><span class="icon">📆</span><div class="label">Date</div><div class="value">Saturday<br/>July 18, 2026</div></div>
+        <div class="info-box"><span class="icon">⏰</span><div class="label">Muhurat</div><div class="value">9:00 AM<br/>Onwards</div></div>
+        <div class="info-box"><span class="icon">🪔</span><div class="label">Puja Begins</div><div class="value">9:30 AM<br/>Sharp</div></div>
+        <div class="info-box"><span class="icon">🍛</span><div class="label">Lunch</div><div class="value">12:30 PM<br/>Onwards</div></div>
+      </div>
+      <div class="divider" style="margin:14px auto;"><div class="divider-line"></div><span class="divider-icon">🌟</span><div class="divider-line"></div></div>
+      <p style="color:var(--goldlight);font-weight:700;">🌙 Nakshatra: Rohini &nbsp;|&nbsp; Tithi: Panchami</p>
+      <p style="color:rgba(255,255,255,0.6);font-size:0.82rem;margin-top:6px;">Please arrive by 9:00 AM for the auspicious puja 🙏</p>
+    </div>
+    <div class="hearts">💙 ❤️ 💙 ❤️ 💙</div>
+    <button class="btn btn-sky" onclick="goTo(3)">See Venue 📍</button>
+    <button class="btn btn-outline" onclick="goTo(1)">← Back</button>
+  </div>
+</section>
+
+<!-- ════════ SCREEN 4 — VENUE ════════ -->
+<section class="screen" id="s4">
+  <div class="screen-bg"></div>
+  <div class="screen-content">
+    <div class="diya-row">📍 🌸 🏠 🌸 📍</div>
+    <h2>📍 Venue &amp; Location</h2>
+    <div class="divider"><div class="divider-line"></div><span class="divider-icon">🏠</span><div class="divider-line"></div></div>
+    <div class="card">
+      <div class="map-box">
+        <span class="pin">📍</span>
+        <h3 style="color:var(--sky);font-size:1.4rem;font-style:normal;margin-bottom:8px;">Our New Home</h3>
+        <p>🏘️ &nbsp;<strong style="color:#fff;">Laggere, Bengaluru</strong></p>
+        <p>Karnataka, India</p>
+        <p style="color:var(--skylight);margin-top:8px;">📞 +91 8088566768</p>
+        <p style="color:var(--skylight);margin-top:8px;">📞 +91 8660125379</p>
+      </div>
+      <div class="info-grid" style="margin-top:12px;">
+        <div class="info-box"><span class="icon">🚗</span><div class="label">Parking</div><div class="value">Street Parking<br/>Available</div></div>
+      </div>
+      <a href="https://maps.app.goo.gl/VaiSJGL8M9o52Mx96" target="_blank" class="btn btn-gold" style="display:inline-block;margin-top:14px;text-decoration:none;">
+        🗺️ Open in Google Maps
+      </a>
+    </div>
+    <button class="btn btn-heart" onclick="goTo(4)">RSVP Now 💌</button>
+    <button class="btn btn-outline" onclick="goTo(2)">← Back</button>
+  </div>
+</section>
+
+<!-- ════════ SCREEN 5 — RSVP ════════ -->
+<section class="screen" id="s5">
+  <div class="screen-bg"></div>
+  <div class="screen-content">
+    <div class="diya-row">💌 💙 💌 💙 💌</div>
+    <h2>💌 Kindly Confirm Your Presence</h2>
+    <div class="divider"><div class="divider-line"></div><span class="divider-icon">❤️</span><div class="divider-line"></div></div>
+    <div class="card">
+      <p style="color:var(--goldlight);font-weight:700;margin-bottom:14px;">Please respond by July 13, 2025 🙏</p>
+      <input class="rsvp-input" type="text"   placeholder="✏️ Your Full Name"                    id="rName"/>
+      <input class="rsvp-input" type="email"  placeholder="📧 Email Address"                      id="rEmail"/>
+      <input class="rsvp-input" type="tel"    placeholder="📱 Phone Number"                        id="rPhone"/>
+      <select class="rsvp-input" id="rAtt" style="cursor:pointer;">
+        <option value="" disabled selected>🏠 Will you grace our new home?</option>
+        <option value="yes">✅ Yes, We will be there with blessings!</option>
+        <option value="no">😢 Unfortunately unable to attend</option>
+        <option value="maybe">🤔 Will try to come</option>
+      </select>
+      <input class="rsvp-input" type="number" placeholder="👨‍👩‍👧 Number of Family Members"           id="rGuests" min="1" max="20"/>
+      <button class="btn btn-sky" style="width:100%;margin-top:10px;" onclick="submitRsvp()">
+        Confirm Attendance 🏠
+      </button>
+    </div>
+    <div id="rsvpMsg" style="display:none;margin-top:12px;">
+      <div class="card" style="background:rgba(135,206,235,0.15);border-color:var(--sky);">
+        <p style="color:var(--sky);font-size:1.15rem;font-weight:700;">🏠 Thank you! We await your blessings! 🪔</p>
+      </div>
+    </div>
+    <div style="margin-top:6px;">
+      <button class="btn btn-outline" onclick="goTo(3)">← Back</button>
+      <button class="btn btn-sky" onclick="goTo(0)">🏠 Home</button>
+    </div>
+  </div>
+</section>
+
+<!-- NAV DOTS -->
+<div class="nav-dots">
+  <button class="dot active" onclick="goTo(0)"></button>
+  <button class="dot" onclick="goTo(1)"></button>
+  <button class="dot" onclick="goTo(2)"></button>
+  <button class="dot" onclick="goTo(3)"></button>
+  <button class="dot" onclick="goTo(4)"></button>
+</div>
+
+<script>
+let current=0;
+const total=5;
+const screens=Array.from(document.querySelectorAll('.screen'));
+const tabs=Array.from(document.querySelectorAll('.tab'));
+const dots=Array.from(document.querySelectorAll('.dot'));
+
+function goTo(idx){
+  if(idx===current)return;
+  screens[current].classList.add('exit');
+  const prev=current;
+  setTimeout(()=>screens[prev].classList.remove('exit'),800);
+  screens[current].classList.remove('active');
+  current=idx;
+  screens[current].classList.add('active');
+  tabs.forEach((t,i)=>t.classList.toggle('active',i===current));
+  dots.forEach((d,i)=>d.classList.toggle('active',i===current));
+  document.getElementById('progress').style.width=((current+1)/total*100)+'%';
+}
+
+// PARTICLES
+const symbols=['❤️','💙','⭐','🌸','✨','🪔','💫','🌟','🏠','💎','🌺','💠'];
+const pc=document.getElementById('particles');
+for(let i=0;i<30;i++){
+  const p=document.createElement('span');
+  p.className='particle';
+  p.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+  p.style.left=Math.random()*100+'vw';
+  p.style.fontSize=(0.9+Math.random()*1.1)+'rem';
+  p.style.animationDuration=(10+Math.random()*18)+'s';
+  p.style.animationDelay=-(Math.random()*22)+'s';
+  pc.appendChild(p);
+}
+
+// CONFETTI
+function burst(n=45){
+  const cols=['#87CEEB','#4A9FD4','#D4AF6A','#E8607A','#2ABFBF','#C9E8F5','#fff'];
+  for(let i=0;i<n;i++){
+    const c=document.createElement('div');
+    c.className='confetti-piece';
+    c.style.cssText=`left:${Math.random()*100}vw;top:-20px;background:${cols[Math.floor(Math.random()*cols.length)]};width:${6+Math.random()*8}px;height:${6+Math.random()*8}px;border-radius:${Math.random()>.5?'50%':'2px'};animation-duration:${1.8+Math.random()*2}s;animation-delay:${Math.random()*.6}s;`;
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),4000);
+  }
+}
+burst(55);
+
+// DIVINE MUSIC
+let audioCtx=null,musicOn=false,loopTimer=null,scheduledNodes=[];
+const C4=261.63,D4=293.66,Eb4=311.13,E4=329.63,F4=349.23,G4=392.00,Ab4=415.30,A4=440.00,Bb4=466.16,B4=493.88,C5=523.25,D5=587.33,E5=659.25,G5=783.99;
+
+// Gentle devotional melody
+const melody=[
+  [C4,0.5],[E4,0.5],[G4,0.5],[C5,0.75],[B4,0.25],
+  [A4,0.5],[G4,0.5],[E4,0.75],[0,0.25],
+  [F4,0.5],[A4,0.5],[C5,0.5],[D5,0.75],[C5,0.25],
+  [B4,0.5],[A4,0.5],[G4,1.0],
+  [E4,0.5],[G4,0.5],[A4,0.5],[C5,0.5],[B4,0.25],[A4,0.25],
+  [G4,0.5],[F4,0.5],[E4,0.5],[D4,0.5],[C4,1.0],
+  [G4,0.5],[A4,0.5],[B4,0.5],[C5,0.75],[D5,0.25],
+  [C5,0.5],[B4,0.5],[A4,0.5],[G4,1.0],
+];
+
+function playDivine(){
+  if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+  stopDivine();
+  let t=audioCtx.currentTime+0.1;
+  const master=audioCtx.createGain();
+  master.gain.setValueAtTime(0,t);
+  master.gain.linearRampToValueAtTime(0.35,t+2);
+  master.connect(audioCtx.destination);
+
+  // Simple reverb
+  const rev=audioCtx.createConvolver();
+  const il=audioCtx.sampleRate*1.8;
+  const ib=audioCtx.createBuffer(2,il,audioCtx.sampleRate);
+  for(let ch=0;ch<2;ch++){const d=ib.getChannelData(ch);for(let i=0;i<il;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/il,2.5);}
+  rev.buffer=ib;
+  const rg=audioCtx.createGain();rg.gain.value=0.2;
+  rev.connect(rg);rg.connect(master);
+
+  function loop(){
+    let mt=t;
+    melody.forEach(([freq,dur])=>{
+      if(freq>0){
+        const osc=audioCtx.createOscillator();
+        const g=audioCtx.createGain();
+        osc.type='sine';
+        osc.frequency.setValueAtTime(freq,mt);
+        g.gain.setValueAtTime(0,mt);
+        g.gain.linearRampToValueAtTime(0.18,mt+0.04);
+        g.gain.setValueAtTime(0.16,mt+dur-0.05);
+        g.gain.linearRampToValueAtTime(0,mt+dur);
+        osc.connect(g);g.connect(master);g.connect(rev);
+        osc.start(mt);osc.stop(mt+dur+0.05);
+        scheduledNodes.push(osc);
+      }
+      mt+=dur;
+    });
+    const len=melody.reduce((s,[,d])=>s+d,0);
+    t+=len;
+    loopTimer=setTimeout(()=>{if(musicOn)loop();},(len-0.3)*1000);
+  }
+  loop();
+}
+
+function stopDivine(){
+  clearTimeout(loopTimer);
+  scheduledNodes.forEach(n=>{try{n.stop();}catch(e){}});
+  scheduledNodes=[];
+}
+
+function toggleMusic(){
+  const btn=document.getElementById('musicBtn');
+  if(musicOn){stopDivine();musicOn=false;btn.textContent='🎵';btn.classList.remove('playing');}
+  else{playDivine();musicOn=true;btn.textContent='🎶';btn.classList.add('playing');}
+}
+
+document.addEventListener('click',function start(){
+  if(!musicOn){playDivine();musicOn=true;const b=document.getElementById('musicBtn');b.textContent='🎶';b.classList.add('playing');}
+  document.removeEventListener('click',start);
+},{once:true});
+
+// RSVP
+function submitRsvp(){
+  if(!document.getElementById('rName').value.trim()||!document.getElementById('rEmail').value.trim()||!document.getElementById('rAtt').value){
+    alert('Please fill your name, email and attendance 🏠');return;
+  }
+  document.getElementById('rsvpMsg').style.display='block';
+  burst(80);
+}
+
+// KEYBOARD + SWIPE
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'&&current<total-1)goTo(current+1);
+  if(e.key==='ArrowLeft'&&current>0)goTo(current-1);
+});
+let tx=0;
+document.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});
+document.addEventListener('touchend',e=>{
+  const dx=e.changedTouches[0].clientX-tx;
+  if(Math.abs(dx)>55){if(dx<0&&current<total-1)goTo(current+1);if(dx>0&&current>0)goTo(current-1);}
+},{passive:true});
+
+document.getElementById('progress').style.width=(1/total*100)+'%';
+</script>
+</body>
+</html>
